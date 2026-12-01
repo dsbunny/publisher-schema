@@ -128,6 +128,27 @@ export declare const CreatePublishBodySchema: z.ZodObject<{
                         version: z.ZodNumber;
                         params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         duration_seconds: z.ZodNumber;
+                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            filters: z.ZodArray<z.ZodObject<{
+                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                                sx: z.ZodOptional<z.ZodNumber>;
+                                sy: z.ZodOptional<z.ZodNumber>;
+                                sWidth: z.ZodNumber;
+                                sHeight: z.ZodNumber;
+                                dx: z.ZodOptional<z.ZodNumber>;
+                                dy: z.ZodOptional<z.ZodNumber>;
+                                dWidth: z.ZodNumber;
+                                dHeight: z.ZodNumber;
+                            }, z.core.$strip>>;
+                        }, z.core.$strip>>>;
+                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            mime_type: z.ZodString;
+                            codecs: z.ZodArray<z.ZodString>;
+                        }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
                 recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -194,6 +215,27 @@ export declare const CreatePublishRequestSchema: z.ZodObject<{
                         version: z.ZodNumber;
                         params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         duration_seconds: z.ZodNumber;
+                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            filters: z.ZodArray<z.ZodObject<{
+                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                                sx: z.ZodOptional<z.ZodNumber>;
+                                sy: z.ZodOptional<z.ZodNumber>;
+                                sWidth: z.ZodNumber;
+                                sHeight: z.ZodNumber;
+                                dx: z.ZodOptional<z.ZodNumber>;
+                                dy: z.ZodOptional<z.ZodNumber>;
+                                dWidth: z.ZodNumber;
+                                dHeight: z.ZodNumber;
+                            }, z.core.$strip>>;
+                        }, z.core.$strip>>>;
+                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            mime_type: z.ZodString;
+                            codecs: z.ZodArray<z.ZodString>;
+                        }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
                 recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -263,6 +305,27 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                     version: z.ZodNumber;
                     params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                     duration_seconds: z.ZodNumber;
+                    canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                        canvas_ids: z.ZodArray<z.ZodUUID>;
+                        filters: z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                            sx: z.ZodOptional<z.ZodNumber>;
+                            sy: z.ZodOptional<z.ZodNumber>;
+                            sWidth: z.ZodNumber;
+                            sHeight: z.ZodNumber;
+                            dx: z.ZodOptional<z.ZodNumber>;
+                            dy: z.ZodOptional<z.ZodNumber>;
+                            dWidth: z.ZodNumber;
+                            dHeight: z.ZodNumber;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>>>;
+                    canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                        canvas_ids: z.ZodArray<z.ZodUUID>;
+                        mime_type: z.ZodString;
+                        codecs: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>;
             recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -329,6 +392,27 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
                         version: z.ZodNumber;
                         params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         duration_seconds: z.ZodNumber;
+                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            filters: z.ZodArray<z.ZodObject<{
+                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                                sx: z.ZodOptional<z.ZodNumber>;
+                                sy: z.ZodOptional<z.ZodNumber>;
+                                sWidth: z.ZodNumber;
+                                sHeight: z.ZodNumber;
+                                dx: z.ZodOptional<z.ZodNumber>;
+                                dy: z.ZodOptional<z.ZodNumber>;
+                                dWidth: z.ZodNumber;
+                                dHeight: z.ZodNumber;
+                            }, z.core.$strip>>;
+                        }, z.core.$strip>>>;
+                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            mime_type: z.ZodString;
+                            codecs: z.ZodArray<z.ZodString>;
+                        }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
                 recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -426,7 +510,24 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
                 issues: z.ZodOptional<z.ZodArray<z.ZodString>>;
                 timestamp: z.ZodISODateTime;
             }, z.core.$strip>>;
-            progress: z.ZodOptional<z.ZodNumber>;
+            progress: z.ZodOptional<z.ZodObject<{
+                '@type': z.ZodLiteral<"PublishProgress">;
+                lengthComputable: z.ZodBoolean;
+                loaded: z.ZodNumber;
+                total: z.ZodNullable<z.ZodNumber>;
+                derived_assets: z.ZodObject<{
+                    loaded: z.ZodNumber;
+                    total: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>;
+                playlists: z.ZodObject<{
+                    loaded: z.ZodNumber;
+                    total: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>;
+                agents: z.ZodObject<{
+                    loaded: z.ZodNumber;
+                    total: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>;
+            }, z.core.$strip>>;
             result: z.ZodOptional<z.ZodObject<{
                 '@type': z.ZodLiteral<"PublishResponse">;
                 publish_id: z.ZodUUID;
@@ -482,6 +583,27 @@ export declare const PublisherRequestSchema: z.ZodUnion<readonly [z.ZodOptional<
                         version: z.ZodNumber;
                         params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         duration_seconds: z.ZodNumber;
+                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            filters: z.ZodArray<z.ZodObject<{
+                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                                sx: z.ZodOptional<z.ZodNumber>;
+                                sy: z.ZodOptional<z.ZodNumber>;
+                                sWidth: z.ZodNumber;
+                                sHeight: z.ZodNumber;
+                                dx: z.ZodOptional<z.ZodNumber>;
+                                dy: z.ZodOptional<z.ZodNumber>;
+                                dWidth: z.ZodNumber;
+                                dHeight: z.ZodNumber;
+                            }, z.core.$strip>>;
+                        }, z.core.$strip>>>;
+                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            mime_type: z.ZodString;
+                            codecs: z.ZodArray<z.ZodString>;
+                        }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
                 recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -603,6 +725,27 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                     version: z.ZodNumber;
                     params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                     duration_seconds: z.ZodNumber;
+                    canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                        canvas_ids: z.ZodArray<z.ZodUUID>;
+                        filters: z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                            sx: z.ZodOptional<z.ZodNumber>;
+                            sy: z.ZodOptional<z.ZodNumber>;
+                            sWidth: z.ZodNumber;
+                            sHeight: z.ZodNumber;
+                            dx: z.ZodOptional<z.ZodNumber>;
+                            dy: z.ZodOptional<z.ZodNumber>;
+                            dWidth: z.ZodNumber;
+                            dHeight: z.ZodNumber;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>>>;
+                    canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                        "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                        canvas_ids: z.ZodArray<z.ZodUUID>;
+                        mime_type: z.ZodString;
+                        codecs: z.ZodArray<z.ZodString>;
+                    }, z.core.$strip>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>;
             recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -663,6 +806,27 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         version: z.ZodNumber;
                         params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
                         duration_seconds: z.ZodNumber;
+                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            filters: z.ZodArray<z.ZodObject<{
+                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
+                                sx: z.ZodOptional<z.ZodNumber>;
+                                sy: z.ZodOptional<z.ZodNumber>;
+                                sWidth: z.ZodNumber;
+                                sHeight: z.ZodNumber;
+                                dx: z.ZodOptional<z.ZodNumber>;
+                                dy: z.ZodOptional<z.ZodNumber>;
+                                dWidth: z.ZodNumber;
+                                dHeight: z.ZodNumber;
+                            }, z.core.$strip>>;
+                        }, z.core.$strip>>>;
+                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
+                            canvas_ids: z.ZodArray<z.ZodUUID>;
+                            mime_type: z.ZodString;
+                            codecs: z.ZodArray<z.ZodString>;
+                        }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
                 recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
@@ -760,7 +924,24 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 issues: z.ZodOptional<z.ZodArray<z.ZodString>>;
                 timestamp: z.ZodISODateTime;
             }, z.core.$strip>>;
-            progress: z.ZodOptional<z.ZodNumber>;
+            progress: z.ZodOptional<z.ZodObject<{
+                '@type': z.ZodLiteral<"PublishProgress">;
+                lengthComputable: z.ZodBoolean;
+                loaded: z.ZodNumber;
+                total: z.ZodNullable<z.ZodNumber>;
+                derived_assets: z.ZodObject<{
+                    loaded: z.ZodNumber;
+                    total: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>;
+                playlists: z.ZodObject<{
+                    loaded: z.ZodNumber;
+                    total: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>;
+                agents: z.ZodObject<{
+                    loaded: z.ZodNumber;
+                    total: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>;
+            }, z.core.$strip>>;
             result: z.ZodOptional<z.ZodObject<{
                 '@type': z.ZodLiteral<"PublishResponse">;
                 publish_id: z.ZodUUID;
