@@ -45,7 +45,7 @@ export declare const PublishTaskStateSchema: z.ZodObject<{
     }, z.core.$strip>>;
     progress: z.ZodOptional<z.ZodObject<{
         '@type': z.ZodLiteral<"PublishProgress">;
-        lengthComputable: z.ZodBoolean;
+        length_computable: z.ZodBoolean;
         loaded: z.ZodNumber;
         total: z.ZodNullable<z.ZodNumber>;
         derived_assets: z.ZodObject<{
@@ -83,7 +83,7 @@ export declare const PublishSchema: z.ZodObject<{
             "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"PlaylistTemplate">;
@@ -118,7 +118,7 @@ export declare const PublishSchema: z.ZodObject<{
                     }, z.core.$strip>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -130,7 +130,7 @@ export declare const PublishSchema: z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"NDay">;
                     day: z.ZodEnum<{
                         mo: "mo";
@@ -141,11 +141,11 @@ export declare const PublishSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
@@ -215,7 +215,7 @@ export declare const PublishSchema: z.ZodObject<{
         }, z.core.$strip>>;
         progress: z.ZodOptional<z.ZodObject<{
             '@type': z.ZodLiteral<"PublishProgress">;
-            lengthComputable: z.ZodBoolean;
+            length_computable: z.ZodBoolean;
             loaded: z.ZodNumber;
             total: z.ZodNullable<z.ZodNumber>;
             derived_assets: z.ZodObject<{

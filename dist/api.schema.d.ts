@@ -105,7 +105,7 @@ export declare const GetPublishStatusResponseSchema: z.ZodUnion<[z.ZodUnion<read
 }, z.core.$strip>]>>]>;
 export type GetPublishStatusResponse = z.infer<typeof GetPublishStatusResponseSchema>;
 export declare const CreatePublishBodySchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreatePublishRequest">;
+    '@type': z.ZodLiteral<"CreatePublishBody">;
     publish_request: z.ZodObject<{
         '@type': z.ZodLiteral<"PublishRequest">;
         tenant_id: z.ZodUUID;
@@ -116,7 +116,7 @@ export declare const CreatePublishBodySchema: z.ZodObject<{
                 "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"PlaylistTemplate">;
@@ -151,7 +151,7 @@ export declare const CreatePublishBodySchema: z.ZodObject<{
                         }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -163,7 +163,7 @@ export declare const CreatePublishBodySchema: z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         "@type": z.ZodLiteral<"NDay">;
                         day: z.ZodEnum<{
                             mo: "mo";
@@ -174,11 +174,11 @@ export declare const CreatePublishBodySchema: z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
@@ -190,94 +190,6 @@ export declare const CreatePublishBodySchema: z.ZodObject<{
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type CreatePublishBody = z.infer<typeof CreatePublishBodySchema>;
-/** @deprecated Use CreatePublishBodySchema. */
-export declare const CreatePublishRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"CreatePublishRequest">;
-    publish_request: z.ZodObject<{
-        '@type': z.ZodLiteral<"PublishRequest">;
-        tenant_id: z.ZodUUID;
-        reference_id: z.ZodString;
-        recipe_template: z.ZodObject<{
-            '@type': z.ZodLiteral<"RecipeTemplate">;
-            scheduled_playlists: z.ZodArray<z.ZodObject<{
-                "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
-                priority: z.ZodNumber;
-                start: z.ZodISODateTime;
-                timeZone: z.ZodString;
-                duration: z.ZodString;
-                playlist: z.ZodObject<{
-                    "@type": z.ZodLiteral<"PlaylistTemplate">;
-                    name: z.ZodString;
-                    tags: z.ZodArray<z.ZodString>;
-                    media_templates: z.ZodArray<z.ZodObject<{
-                        "@type": z.ZodLiteral<"MediaTemplate">;
-                        asset_id: z.ZodUUID;
-                        version: z.ZodNumber;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                        duration_seconds: z.ZodNumber;
-                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
-                            canvas_ids: z.ZodArray<z.ZodUUID>;
-                            filters: z.ZodArray<z.ZodObject<{
-                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
-                                sx: z.ZodOptional<z.ZodNumber>;
-                                sy: z.ZodOptional<z.ZodNumber>;
-                                sWidth: z.ZodNumber;
-                                sHeight: z.ZodNumber;
-                                dx: z.ZodOptional<z.ZodNumber>;
-                                dy: z.ZodOptional<z.ZodNumber>;
-                                dWidth: z.ZodNumber;
-                                dHeight: z.ZodNumber;
-                            }, z.core.$strip>>;
-                        }, z.core.$strip>>>;
-                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
-                            canvas_ids: z.ZodArray<z.ZodUUID>;
-                            mime_type: z.ZodString;
-                            codecs: z.ZodArray<z.ZodString>;
-                        }, z.core.$strip>>>;
-                    }, z.core.$strip>>;
-                }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                    "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
-                    frequency: z.ZodEnum<{
-                        secondly: "secondly";
-                        minutely: "minutely";
-                        hourly: "hourly";
-                        daily: "daily";
-                        weekly: "weekly";
-                        monthly: "monthly";
-                        yearly: "yearly";
-                    }>;
-                    interval: z.ZodOptional<z.ZodNumber>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                        "@type": z.ZodLiteral<"NDay">;
-                        day: z.ZodEnum<{
-                            mo: "mo";
-                            tu: "tu";
-                            we: "we";
-                            th: "th";
-                            fr: "fr";
-                            sa: "sa";
-                            su: "su";
-                        }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
-                    }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    times: z.ZodOptional<z.ZodNumber>;
-                    until: z.ZodOptional<z.ZodISODateTime>;
-                }, z.core.$strip>>>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-        canvas_ids: z.ZodArray<z.ZodUUID>;
-        identity: z.ZodString;
-        client_request_token: z.ZodOptional<z.ZodString>;
-    }, z.core.$strip>;
-}, z.core.$strip>;
-/** @deprecated Use CreatePublishBody. */
-export type CreatePublishRequest = CreatePublishBody;
 export declare const CreatePublishResponseSchema: z.ZodObject<{
     publish_id: z.ZodUUID;
     reference_id: z.ZodString;
@@ -293,7 +205,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
             "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"PlaylistTemplate">;
@@ -328,7 +240,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                     }, z.core.$strip>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -340,7 +252,7 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"NDay">;
                     day: z.ZodEnum<{
                         mo: "mo";
@@ -351,11 +263,11 @@ export declare const GetRecipeResponseSchema: z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
@@ -380,7 +292,7 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
                 "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"PlaylistTemplate">;
@@ -415,7 +327,7 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
                         }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -427,7 +339,7 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         "@type": z.ZodLiteral<"NDay">;
                         day: z.ZodEnum<{
                             mo: "mo";
@@ -438,11 +350,11 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
@@ -512,7 +424,7 @@ export declare const ListPublishResponseSchema: z.ZodObject<{
             }, z.core.$strip>>;
             progress: z.ZodOptional<z.ZodObject<{
                 '@type': z.ZodLiteral<"PublishProgress">;
-                lengthComputable: z.ZodBoolean;
+                length_computable: z.ZodBoolean;
                 loaded: z.ZodNumber;
                 total: z.ZodNullable<z.ZodNumber>;
                 derived_assets: z.ZodObject<{
@@ -559,91 +471,7 @@ export declare const PublisherRequestSchema: z.ZodUnion<readonly [z.ZodOptional<
     '@type': z.ZodLiteral<"CreateUUIDsRequest">;
 }, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"GetPublishStatusRequest">;
-}, z.core.$strip>>, z.ZodObject<{
-    '@type': z.ZodLiteral<"CreatePublishRequest">;
-    publish_request: z.ZodObject<{
-        '@type': z.ZodLiteral<"PublishRequest">;
-        tenant_id: z.ZodUUID;
-        reference_id: z.ZodString;
-        recipe_template: z.ZodObject<{
-            '@type': z.ZodLiteral<"RecipeTemplate">;
-            scheduled_playlists: z.ZodArray<z.ZodObject<{
-                "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
-                priority: z.ZodNumber;
-                start: z.ZodISODateTime;
-                timeZone: z.ZodString;
-                duration: z.ZodString;
-                playlist: z.ZodObject<{
-                    "@type": z.ZodLiteral<"PlaylistTemplate">;
-                    name: z.ZodString;
-                    tags: z.ZodArray<z.ZodString>;
-                    media_templates: z.ZodArray<z.ZodObject<{
-                        "@type": z.ZodLiteral<"MediaTemplate">;
-                        asset_id: z.ZodUUID;
-                        version: z.ZodNumber;
-                        params: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodAny>>;
-                        duration_seconds: z.ZodNumber;
-                        canvas_filters: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                            "@type": z.ZodLiteral<"MediaCanvasFilter">;
-                            canvas_ids: z.ZodArray<z.ZodUUID>;
-                            filters: z.ZodArray<z.ZodObject<{
-                                "@type": z.ZodLiteral<"TranscoderThreeFilter">;
-                                sx: z.ZodOptional<z.ZodNumber>;
-                                sy: z.ZodOptional<z.ZodNumber>;
-                                sWidth: z.ZodNumber;
-                                sHeight: z.ZodNumber;
-                                dx: z.ZodOptional<z.ZodNumber>;
-                                dy: z.ZodOptional<z.ZodNumber>;
-                                dWidth: z.ZodNumber;
-                                dHeight: z.ZodNumber;
-                            }, z.core.$strip>>;
-                        }, z.core.$strip>>>;
-                        canvas_transcode_hints: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                            "@type": z.ZodLiteral<"MediaCanvasTranscodeHint">;
-                            canvas_ids: z.ZodArray<z.ZodUUID>;
-                            mime_type: z.ZodString;
-                            codecs: z.ZodArray<z.ZodString>;
-                        }, z.core.$strip>>>;
-                    }, z.core.$strip>>;
-                }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                    "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
-                    frequency: z.ZodEnum<{
-                        secondly: "secondly";
-                        minutely: "minutely";
-                        hourly: "hourly";
-                        daily: "daily";
-                        weekly: "weekly";
-                        monthly: "monthly";
-                        yearly: "yearly";
-                    }>;
-                    interval: z.ZodOptional<z.ZodNumber>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
-                        "@type": z.ZodLiteral<"NDay">;
-                        day: z.ZodEnum<{
-                            mo: "mo";
-                            tu: "tu";
-                            we: "we";
-                            th: "th";
-                            fr: "fr";
-                            sa: "sa";
-                            su: "su";
-                        }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
-                    }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    times: z.ZodOptional<z.ZodNumber>;
-                    until: z.ZodOptional<z.ZodISODateTime>;
-                }, z.core.$strip>>>;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
-        canvas_ids: z.ZodArray<z.ZodUUID>;
-        identity: z.ZodString;
-        client_request_token: z.ZodOptional<z.ZodString>;
-    }, z.core.$strip>;
-}, z.core.$strip>, z.ZodOptional<z.ZodObject<{
+}, z.core.$strip>>, z.ZodOptional<z.ZodObject<{
     '@type': z.ZodLiteral<"ListPublishRequest">;
 }, z.core.$strip>>]>;
 export type PublisherRequest = z.infer<typeof PublisherRequestSchema>;
@@ -713,7 +541,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
             "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
             priority: z.ZodNumber;
             start: z.ZodISODateTime;
-            timeZone: z.ZodString;
+            time_zone: z.ZodString;
             duration: z.ZodString;
             playlist: z.ZodObject<{
                 "@type": z.ZodLiteral<"PlaylistTemplate">;
@@ -748,7 +576,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                     }, z.core.$strip>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>;
-            recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
                 frequency: z.ZodEnum<{
                     secondly: "secondly";
@@ -760,7 +588,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                     yearly: "yearly";
                 }>;
                 interval: z.ZodOptional<z.ZodNumber>;
-                byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"NDay">;
                     day: z.ZodEnum<{
                         mo: "mo";
@@ -771,11 +599,11 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         sa: "sa";
                         su: "su";
                     }>;
-                    nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                    nth_of_period: z.ZodOptional<z.ZodNumber>;
                 }, z.core.$strip>>>;
-                byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
                 times: z.ZodOptional<z.ZodNumber>;
                 until: z.ZodOptional<z.ZodISODateTime>;
             }, z.core.$strip>>>;
@@ -794,7 +622,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                 "@type": z.ZodLiteral<"ScheduledPlaylistTemplate">;
                 priority: z.ZodNumber;
                 start: z.ZodISODateTime;
-                timeZone: z.ZodString;
+                time_zone: z.ZodString;
                 duration: z.ZodString;
                 playlist: z.ZodObject<{
                     "@type": z.ZodLiteral<"PlaylistTemplate">;
@@ -829,7 +657,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         }, z.core.$strip>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>;
-                recurrenceRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                recurrence_rules: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     "@type": z.ZodLiteral<"RecurrenceRuleTemplate">;
                     frequency: z.ZodEnum<{
                         secondly: "secondly";
@@ -841,7 +669,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                         yearly: "yearly";
                     }>;
                     interval: z.ZodOptional<z.ZodNumber>;
-                    byDay: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    by_day: z.ZodOptional<z.ZodArray<z.ZodObject<{
                         "@type": z.ZodLiteral<"NDay">;
                         day: z.ZodEnum<{
                             mo: "mo";
@@ -852,11 +680,11 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
                             sa: "sa";
                             su: "su";
                         }>;
-                        nthOfPeriod: z.ZodOptional<z.ZodNumber>;
+                        nth_of_period: z.ZodOptional<z.ZodNumber>;
                     }, z.core.$strip>>>;
-                    byMonthDay: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    byMonth: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
-                    bySetPosition: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month_day: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_month: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
+                    by_set_position: z.ZodOptional<z.ZodArray<z.ZodNumber>>;
                     times: z.ZodOptional<z.ZodNumber>;
                     until: z.ZodOptional<z.ZodISODateTime>;
                 }, z.core.$strip>>>;
@@ -926,7 +754,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
             }, z.core.$strip>>;
             progress: z.ZodOptional<z.ZodObject<{
                 '@type': z.ZodLiteral<"PublishProgress">;
-                lengthComputable: z.ZodBoolean;
+                length_computable: z.ZodBoolean;
                 loaded: z.ZodNumber;
                 total: z.ZodNullable<z.ZodNumber>;
                 derived_assets: z.ZodObject<{
@@ -976,7 +804,7 @@ export declare const PublisherResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
 }, z.core.$strip>]>;
 export type PublisherResponse = z.infer<typeof PublisherResponseSchema>;
 export declare const PublisherRecipeIdParamsSchema: z.ZodObject<{
-    recipeId: z.ZodString;
+    recipe_id: z.ZodString;
 }, z.core.$strip>;
 export type PublisherRecipeIdParams = z.infer<typeof PublisherRecipeIdParamsSchema>;
 export declare const CreateUUIDsQuerySchema: z.ZodObject<{
@@ -984,7 +812,7 @@ export declare const CreateUUIDsQuerySchema: z.ZodObject<{
 }, z.core.$strip>;
 export type CreateUUIDsQuery = z.infer<typeof CreateUUIDsQuerySchema>;
 export declare const GetPublishStatusQuerySchema: z.ZodObject<{
-    id: z.ZodOptional<z.ZodArray<z.ZodString>>;
+    publish_id: z.ZodOptional<z.ZodArray<z.ZodString>>;
 }, z.core.$strip>;
 export type GetPublishStatusQuery = z.infer<typeof GetPublishStatusQuerySchema>;
 //# sourceMappingURL=api.schema.d.ts.map

@@ -1,7 +1,7 @@
 import * as z from 'zod';
 export declare const PublishProgressSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"PublishProgress">;
-    lengthComputable: z.ZodBoolean;
+    length_computable: z.ZodBoolean;
     loaded: z.ZodNumber;
     total: z.ZodNullable<z.ZodNumber>;
     derived_assets: z.ZodObject<{

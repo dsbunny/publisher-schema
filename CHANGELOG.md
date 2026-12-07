@@ -1,4 +1,11 @@
 # Changelog
+## v11.0.24
+- Convert query and path parameters to follow snake_case.
+- Remove deprecated schemas.
+- Extend `PublishProgressSchema` with more details for transcoding progress.
+- Add `/api/v1/ping` endpoint for connection testing.
+- Fold `delete` webhooks into `change` due to downstream processing being the same.
+
 ## v10.0.23
 - Add `@type` fields to all schemas to enable discovery.
 - Remove `RecipeTemplateSchema` export; use `@dsbunny/recipedb-schema` instead.

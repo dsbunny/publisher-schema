@@ -10,7 +10,7 @@ const PublishProgressCountSchema = z.object({
 
 export const PublishProgressSchema = z.object({
 	'@type': z.literal('PublishProgress'),
-	lengthComputable: z.boolean()
+	length_computable: z.boolean()
 		.describe('Whether the total amount of work is known'),
 	loaded: z.number().int().nonnegative()
 		.describe('Completed work items, including recipe creation'),

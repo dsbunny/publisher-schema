@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from 'zod';
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
@@ -130,19 +137,16 @@ export const GetPublishStatusResponseSchema = z.union([
 export type GetPublishStatusResponse = z.infer<typeof GetPublishStatusResponseSchema>;
 
 export const CreatePublishBodySchema = z.object({
-	'@type': z.literal('CreatePublishRequest')
+	'@type': z.literal('CreatePublishBody')
 		.describe('Type of the create publish request object'),
 	publish_request: PublishRequestSchema
 		.describe('The publish request object.'),
 }).register(dsbunnyRegistry, {
-	id: 'CreatePublishRequestSchema',
-	description: 'Create Publish request schema.',
+	id: 'CreatePublishBodySchema',
+	description: 'Create Publish body schema.',
 });
 export type CreatePublishBody = z.infer<typeof CreatePublishBodySchema>;
-/** @deprecated Use CreatePublishBodySchema. */
-export const CreatePublishRequestSchema = CreatePublishBodySchema;
-/** @deprecated Use CreatePublishBody. */
-export type CreatePublishRequest = CreatePublishBody;
+
 export const CreatePublishResponseSchema = PublishResponseSchema.extend({
 	'@type': z.literal('CreatePublishResponse')
 		.describe('Type of the create publish response object'),
@@ -171,6 +175,7 @@ export const ListPublishRequestSchema = z.object({
 	description: 'List Publish request schema.',
 });
 export type ListPublishRequest = z.infer<typeof ListPublishRequestSchema>;
+
 export const ListPublishResponseSchema = z.object({
 	'@type': z.literal('ListPublishResponse')
 		.describe('Type of the list publish response object'),
@@ -189,7 +194,6 @@ export type ListPublishResponse = z.infer<typeof ListPublishResponseSchema>;
 export const PublisherRequestSchema = z.union([
 	CreateUUIDsRequestSchema,
 	GetPublishStatusRequestSchema,
-	CreatePublishBodySchema,
 	ListPublishRequestSchema,
 ]).register(dsbunnyRegistry, {
 	id: 'PublisherRequestSchema',
@@ -211,19 +215,25 @@ export const PublisherResponseSchema = z.union([
 export type PublisherResponse = z.infer<typeof PublisherResponseSchema>;
 // #endregion
 
-export const PublisherRecipeIdParamsSchema = z.object({ recipeId: z.string() }).register(dsbunnyRegistry, {
+export const PublisherRecipeIdParamsSchema = z.object({
+	recipe_id: z.string(),
+}).register(dsbunnyRegistry, {
 	id: 'PublisherRecipeIdParamsSchema',
 	description: 'Publisher recipe ID path parameter schema',
 });
 export type PublisherRecipeIdParams = z.infer<typeof PublisherRecipeIdParamsSchema>;
 
-export const CreateUUIDsQuerySchema = z.object({ count: z.string().optional() }).register(dsbunnyRegistry, {
+export const CreateUUIDsQuerySchema = z.object({
+	count: z.string().optional(),
+}).register(dsbunnyRegistry, {
 	id: 'CreateUUIDsQuerySchema',
 	description: 'CreateUUIDsQuery schema',
 });
 export type CreateUUIDsQuery = z.infer<typeof CreateUUIDsQuerySchema>;
 
-export const GetPublishStatusQuerySchema = z.object({ id: z.array(z.string()).optional() }).register(dsbunnyRegistry, {
+export const GetPublishStatusQuerySchema = z.object({
+	publish_id: z.array(z.string()).optional(),
+}).register(dsbunnyRegistry, {
 	id: 'GetPublishStatusQuerySchema',
 	description: 'GetPublishStatusQuery schema',
 });
