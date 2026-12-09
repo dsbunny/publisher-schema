@@ -12,7 +12,6 @@ import { dsbunnyRegistry } from '@dsbunny/zod-registry';
 import { ErrorResponseSchema } from "@dsbunny/error-schema";
 import { PublishRequestSchema } from './request.schema.js';
 import { PublishResponseSchema } from './response.schema.js';
-import { PublishSchema } from "./publish.schema.js";
 import { RecipeTemplateSchema } from '@dsbunny/recipedb-schema/dist/recipe-template.schema.js';
 export const PublisherPingResponseSchema = z.object({
     ping: z.literal('pong'),
@@ -22,13 +21,6 @@ export const PublisherPingResponseSchema = z.object({
     description: 'Publisher ping response schema',
 });
 // #region Publisher
-export const CreateUUIDsRequestSchema = z.object({
-    '@type': z.literal('CreateUUIDsRequest')
-        .describe('Type of the create UUIDs request object'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'CreateUUIDsRequestSchema',
-    description: 'Create UUIDs request schema.',
-});
 export const CreateUUIDsResponseSchema = z.object({
     '@type': z.literal('CreateUUIDsResponse')
         .describe('Type of the create UUIDs response object'),
@@ -36,13 +28,6 @@ export const CreateUUIDsResponseSchema = z.object({
 }).register(dsbunnyRegistry, {
     id: 'CreateUUIDsResponseSchema',
     description: 'Create UUIDs response schema.',
-});
-export const GetPublishStatusRequestSchema = z.object({
-    '@type': z.literal('GetPublishStatusRequest')
-        .describe('Type of the get publish status request object'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'GetPublishStatusRequestSchema',
-    description: 'Get Publish Status request schema.',
 });
 export const GetPublishStatusErrorResponseSchema = z.object({
     '@type': z.literal('GetPublishStatusErrorResponse')
@@ -140,40 +125,19 @@ export const GetRecipeResponseSchema = z.object({
     id: 'GetRecipeResponseSchema',
     description: 'Get Recipe response schema.',
 });
-export const ListPublishRequestSchema = z.object({
-    '@type': z.literal('ListPublishRequest')
-        .describe('Type of the list publish request object'),
-}).optional().register(dsbunnyRegistry, {
-    id: 'ListPublishRequestSchema',
-    description: 'List Publish request schema.',
-});
-export const ListPublishResponseSchema = z.object({
-    '@type': z.literal('ListPublishResponse')
-        .describe('Type of the list publish response object'),
-    publishes: z.array(PublishSchema)
-        .describe('List of publishes.'),
-    next_token: z.string().nullable()
-        .describe('Token for fetching the next page of results, if any.'),
-}).register(dsbunnyRegistry, {
-    id: 'ListPublishResponseSchema',
-    description: 'List Publish response schema.',
-});
 // #endregion
 // #region API
-export const PublisherRequestSchema = z.union([
-    CreateUUIDsRequestSchema,
-    GetPublishStatusRequestSchema,
-    ListPublishRequestSchema,
+export const PublisherBodySchema = z.union([
+    CreatePublishBodySchema,
 ]).register(dsbunnyRegistry, {
-    id: 'PublisherRequestSchema',
-    description: 'Publisher API request schema.',
+    id: 'PublisherBodySchema',
+    description: 'Publisher API body schema.',
 });
 export const PublisherResponseSchema = z.union([
     CreateUUIDsResponseSchema,
     GetPublishStatusResponseSchema,
     CreatePublishResponseSchema,
     GetRecipeResponseSchema,
-    ListPublishResponseSchema,
     ErrorResponseSchema,
 ]).register(dsbunnyRegistry, {
     id: 'PublisherResponseSchema',
